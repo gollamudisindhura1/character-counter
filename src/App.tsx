@@ -1,25 +1,23 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
-//import { useState } from 'react'
-// import reactLogo from './assets/react.svg'
-// import viteLogo from '/vite.svg'
+
 import { CharacterCounter } from './components/CharacterCounter/CharacterCounter';
 import './App.css'
 
 function App() {
   //const [count, setCount] = useState(0)
+return (
+    <div className="container">
+  <header className="header">
+        <h1>Character & Word Counter</h1>
+      </header>
 
-  return (
-    <>
-      <div>
-        <h1>Character and Word Counter</h1>
-        <p>Track your writing</p>
-      </div>
-      <div>
-        
-
-      </div>
-    </>
-  )
+      <main className="main-content">
+        <CharacterCounter
+          minWords={25}
+          maxWords={300}
+        />
+      </main>
+    </div>
+  );
 }
 
-export default App
+export default App;

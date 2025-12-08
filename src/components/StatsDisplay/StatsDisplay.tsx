@@ -5,11 +5,10 @@ export const StatsDisplay : React.FC<StatsDisplayProps> = ({
   showReadingTime = true
 }) =>{
   const formatTime = (minutes: number) => {
-
-    if (minutes < 1) return "< 1 min";
-    const mins = Math.floor(minutes);
-    const secs = Math.round((minutes - mins) * 60);
-    return secs > 0 ? `${mins}:${secs.toString().padStart(2, '0')} min` : `${mins} min`;
+    const totalSeconds = Math.round(minutes * 60);
+    const mins = Math.floor(totalSeconds / 60);
+    const secs = totalSeconds % 60;
+    return `${mins}:${secs.toString().padStart(2, '0')}`;
   };
 
   return (
